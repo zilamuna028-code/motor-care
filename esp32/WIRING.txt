@@ -1,0 +1,82 @@
+================================================================
+  SKEMA WIRING ESP32 + MFRC522 + LCD I2C + Buzzer + Button
+================================================================
+
+1. MFRC522 → ESP32
+   ┌─────────────┬──────────┐
+   │ MFRC522 Pin │ ESP32    │
+   ├─────────────┼──────────┤
+   │ SDA (SS)    │ GPIO 5   │
+   │ SCK         │ GPIO 18  │
+   │ MOSI        │ GPIO 23  │
+   │ MISO        │ GPIO 19  │
+   │ RST         │ GPIO 22  │
+   │ GND         │ GND      │
+   │ 3.3V        │ 3.3V     │
+   └─────────────┴──────────┘
+
+2. LCD I2C 16x2 → ESP32
+   ┌─────────────┬──────────┐
+   │ LCD Pin     │ ESP32    │
+   ├─────────────┼──────────┤
+   │ VCC         │ 5V       │
+   │ GND         │ GND      │
+   │ SDA         │ GPIO 21  │
+   │ SCL         │ GPIO 22  │
+   └─────────────┴──────────┘
+   * GPIO 22 dipakai bersama RST RFID, pastikan tidak konflik
+   * Jika konflik: pindahkan RST ke GPIO 4 dan update kode
+
+3. Buzzer Aktif → ESP32
+   ┌─────────────┬──────────┐
+   │ Buzzer      │ ESP32    │
+   ├─────────────┼──────────┤
+   │ +           │ GPIO 2   │
+   │ -           │ GND      │
+   └─────────────┴──────────┘
+
+4. Tombol Mode (Push Button) → ESP32
+   ┌─────────────┬──────────┐
+   │ Button      │ ESP32    │
+   ├─────────────┼──────────┤
+   │ Pin 1       │ GPIO 15  │
+   │ Pin 2       │ GND      │
+   └─────────────┴──────────┘
+   (Gunakan INPUT_PULLUP, sudah diset di kode)
+
+5. LED Status (Opsional)
+   ┌────────────────┬──────────┐
+   │ LED            │ ESP32    │
+   ├────────────────┼──────────┤
+   │ LED Hijau (+)  │ GPIO 13  │
+   │ LED Merah (+)  │ GPIO 12  │
+   │ Semua (-)      │ GND (R)  │
+   └────────────────┴──────────┘
+   Tambahkan resistor 220Ω seri ke kaki (+) LED
+
+================================================================
+  CATATAN PENTING
+================================================================
+- Tegangan MFRC522: 3.3V (JANGAN hubungkan ke 5V, akan rusak!)
+- LCD I2C membutuhkan 5V untuk backlight yang terang
+- Jika LCD tidak muncul, scan alamat I2C:
+    Wire.begin(); Serial.println(Wire.endTransmission());
+  atau gunakan sketch I2C Scanner
+- Jika LCD alamat berbeda (0x3F), ubah LCD_ADDR di kode
+- Buzzer pasif membutuhkan tone(), buzzer aktif langsung HIGH/LOW
+  (kode ini menggunakan buzzer AKTIF)
+
+================================================================
+  LIBRARY YANG DIBUTUHKAN
+================================================================
+Install via Arduino IDE → Tools → Manage Libraries:
+  1. MFRC522             by GithubCommunity    → versi 1.4.x
+  2. LiquidCrystal_I2C   by Frank de Brabander → versi 1.1.x
+  3. ArduinoJson         by Benoit Blanchon    → versi 7.x
+  4. WiFi & HTTPClient   sudah bawaan ESP32 board package
+
+Board Package: "esp32 by Espressif Systems"
+  File → Preferences → Additional Board URLs:
+  https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
+
+================================================================

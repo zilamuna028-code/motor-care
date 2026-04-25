@@ -1,0 +1,14 @@
+# dashboard/api/.htaccess
+# Lindungi file sensitif dari akses langsung browser
+
+# Larang akses ke credentials Google
+<Files "google_credentials.json">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Hanya izinkan file .php diakses
+<Files "*.json">
+    Order allow,deny
+    Deny from all
+</Files>
